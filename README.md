@@ -1,0 +1,2 @@
+# StudySlate AI — Interactive AI Whiteboard Tutor
+StudySlate is an AI-powered learning assistant built with Node.js, Express, and Gemini API. Students can ask questions in multiple languages, switch between Topic, Exam Prep, and Homework modes, and upload notes or problem images for clear step-by-step explanations.
