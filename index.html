@@ -1,1112 +1,1234 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StudySlate AI — Interactive Whiteboard Tutor</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #f4f6fb;
-      --surface: #ffffff;
-      --ink: #0f172a;
-      --muted: #475569;
-      --line: #e2e8f0;
-      --primary: #4f46e5;
-      --primary-dark: #3730a3;
-      --primary-soft: #eef2ff;
-      --accent: #f59e0b;
-      --accent-soft: #fef3c7;
-      --success: #10b981;
-      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
-      --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.07);
-      --radius: 16px;
-    }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StudySlate AI — Interactive Whiteboard Tutor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f4f6fb;
+        --surface: #ffffff;
+        --ink: #0f172a;
+        --muted: #475569;
+        --line: #e2e8f0;
+        --primary: #4f46e5;
+        --primary-dark: #3730a3;
+        --primary-soft: #eef2ff;
+        --accent: #f59e0b;
+        --accent-soft: #fef3c7;
+        --success: #10b981;
+        --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+        --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.07);
+        --radius: 16px;
+      }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
 
-    body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
 
-    /* Navbar */
-    .navbar {
-      background: rgba(255, 255, 255, 0.9);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--line);
-      position: sticky;
-      top: 0;
-      z-index: 50;
-    }
+      /* Navbar */
+      .navbar {
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+        position: sticky;
+        top: 0;
+        z-index: 50;
+      }
 
-    .nav-inner {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 14px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
+      .nav-inner {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 14px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--ink);
-    }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: var(--ink);
+      }
 
-    .brand-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--primary), #7c3aed);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
-    }
+      .brand-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, var(--primary), #7c3aed);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+      }
 
-    .brand-name {
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: -0.5px;
-    }
+      .brand-name {
+        font-size: 22px;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+      }
 
-    .brand-badge {
-      background: var(--accent-soft);
-      color: #92400e;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 999px;
-      border: 1px solid #fcd34d;
-    }
+      .brand-badge {
+        background: var(--accent-soft);
+        color: #92400e;
+        font-size: 11px;
+        font-weight: 800;
+        padding: 3px 8px;
+        border-radius: 999px;
+        border: 1px solid #fcd34d;
+      }
 
-    .nav-status {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--muted);
-      background: #f8fafc;
-      padding: 6px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-    }
+      .nav-status {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--muted);
+        background: #f8fafc;
+        padding: 6px 14px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+      }
 
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--success);
-      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
-    }
+      .status-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--success);
+        box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+      }
 
-    /* Hero Strip */
-    .hero-strip {
-      max-width: 1280px;
-      margin: 22px auto 0;
-      padding: 0 24px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
+      /* Hero Strip */
+      .hero-strip {
+        max-width: 1280px;
+        margin: 22px auto 0;
+        padding: 0 24px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
 
-    .hero-title {
-      font-size: 26px;
-      font-weight: 800;
-      letter-spacing: -0.6px;
-    }
+      .hero-title {
+        font-size: 26px;
+        font-weight: 800;
+        letter-spacing: -0.6px;
+      }
 
-    .hero-title span {
-      color: var(--primary);
-    }
+      .hero-title span {
+        color: var(--primary);
+      }
 
-    .hero-sub {
-      font-size: 14px;
-      color: var(--muted);
-      margin-top: 4px;
-    }
+      .hero-sub {
+        font-size: 14px;
+        color: var(--muted);
+        margin-top: 4px;
+      }
 
-    /* Main Split Workspace */
-    .workspace {
-      max-width: 1280px;
-      width: 100%;
-      margin: 18px auto 40px;
-      padding: 0 24px;
-      display: grid;
-      grid-template-columns: 460px 1fr;
-      gap: 24px;
-      align-items: start;
-    }
-
-    @media (max-width: 980px) {
+      /* Main Split Workspace */
       .workspace {
-        grid-template-columns: 1fr;
+        max-width: 1280px;
+        width: 100%;
+        margin: 18px auto 40px;
+        padding: 0 24px;
+        display: grid;
+        grid-template-columns: 460px 1fr;
+        gap: 24px;
+        align-items: start;
       }
-    }
 
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-md);
-      padding: 20px;
-    }
+      @media (max-width: 980px) {
+        .workspace {
+          grid-template-columns: 1fr;
+        }
+      }
 
-    .section-label {
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: var(--muted);
-      margin-bottom: 10px;
-      display: block;
-    }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-md);
+        padding: 20px;
+      }
 
-    /* Mode Selector */
-    .mode-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 18px;
-    }
+      .section-label {
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        color: var(--muted);
+        margin-bottom: 10px;
+        display: block;
+      }
 
-    .mode-btn {
-      border: 1.5px solid var(--line);
-      background: #fff;
-      border-radius: 12px;
-      padding: 10px 8px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      transition: all 0.15s ease;
-      font-family: inherit;
-    }
+      /* Mode Selector */
+      .mode-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        margin-bottom: 18px;
+      }
 
-    .mode-btn:hover {
-      border-color: #cbd5e1;
-      background: #f8fafc;
-    }
+      .mode-btn {
+        border: 1.5px solid var(--line);
+        background: #fff;
+        border-radius: 12px;
+        padding: 10px 8px;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        transition: all 0.15s ease;
+        font-family: inherit;
+      }
 
-    .mode-btn.active {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.14);
-    }
+      .mode-btn:hover {
+        border-color: #cbd5e1;
+        background: #f8fafc;
+      }
 
-    .mode-btn strong {
-      font-size: 13px;
-      color: var(--ink);
-    }
+      .mode-btn.active {
+        border-color: var(--primary);
+        background: var(--primary-soft);
+        box-shadow: 0 2px 8px rgba(79, 70, 229, 0.14);
+      }
 
-    .mode-btn.active strong {
-      color: var(--primary-dark);
-    }
+      .mode-btn strong {
+        font-size: 13px;
+        color: var(--ink);
+      }
 
-    .mode-btn span {
-      font-size: 11px;
-      color: var(--muted);
-    }
+      .mode-btn.active strong {
+        color: var(--primary-dark);
+      }
 
-    /* Prompt Box */
-    .prompt-wrap {
-      border: 1.5px solid var(--line);
-      border-radius: 14px;
-      padding: 12px 14px;
-      background: #fcfdff;
-      transition: border-color 0.15s ease;
-      margin-bottom: 16px;
-    }
+      .mode-btn span {
+        font-size: 11px;
+        color: var(--muted);
+      }
 
-    .prompt-wrap:focus-within {
-      border-color: var(--primary);
-      background: #fff;
-    }
+      /* Prompt Box */
+      .prompt-wrap {
+        border: 1.5px solid var(--line);
+        border-radius: 14px;
+        padding: 12px 14px;
+        background: #fcfdff;
+        transition: border-color 0.15s ease;
+        margin-bottom: 16px;
+      }
 
-    textarea {
-      width: 100%;
-      border: none;
-      outline: none;
-      resize: none;
-      background: transparent;
-      font-family: inherit;
-      font-size: 15px;
-      line-height: 1.5;
-      color: var(--ink);
-      min-height: 84px;
-    }
+      .prompt-wrap:focus-within {
+        border-color: var(--primary);
+        background: #fff;
+      }
 
-    .prompt-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-top: 1px solid var(--line);
-      padding-top: 10px;
-      margin-top: 8px;
-    }
+      textarea {
+        width: 100%;
+        border: none;
+        outline: none;
+        resize: none;
+        background: transparent;
+        font-family: inherit;
+        font-size: 15px;
+        line-height: 1.5;
+        color: var(--ink);
+        min-height: 84px;
+      }
 
-    .lang-picker {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--ink);
-      background: #f1f5f9;
-      padding: 6px 10px;
-      border-radius: 8px;
-    }
+      .prompt-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-top: 1px solid var(--line);
+        padding-top: 10px;
+        margin-top: 8px;
+      }
 
-    .lang-picker select {
-      border: none;
-      background: transparent;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--ink);
-      outline: none;
-      cursor: pointer;
-    }
+      .lang-picker {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--ink);
+        background: #f1f5f9;
+        padding: 6px 10px;
+        border-radius: 8px;
+      }
 
-    /* Visual Input Tabs (Upload vs Sketch) */
-    .visual-tabs {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
+      .lang-picker select {
+        border: none;
+        background: transparent;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--ink);
+        outline: none;
+        cursor: pointer;
+      }
 
-    .v-tab {
-      flex: 1;
-      padding: 8px 10px;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      background: #f8fafc;
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--muted);
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
+      /* Visual Input Tabs (Upload vs Sketch) */
+      .visual-tabs {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 10px;
+      }
 
-    .v-tab.active {
-      background: var(--ink);
-      color: #fff;
-      border-color: var(--ink);
-    }
+      .v-tab {
+        flex: 1;
+        padding: 8px 10px;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        background: #f8fafc;
+        font-family: inherit;
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--muted);
+        cursor: pointer;
+        transition: all 0.15s ease;
+      }
 
-    /* Upload Dropzone */
-    .upload-zone {
-      border: 1.5px dashed #cbd5e1;
-      border-radius: 12px;
-      padding: 16px;
-      text-align: center;
-      background: #f8fafc;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      margin-bottom: 16px;
-    }
+      .v-tab.active {
+        background: var(--ink);
+        color: #fff;
+        border-color: var(--ink);
+      }
 
-    .upload-zone:hover {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-    }
+      /* Upload Dropzone */
+      .upload-zone {
+        border: 1.5px dashed #cbd5e1;
+        border-radius: 12px;
+        padding: 16px;
+        text-align: center;
+        background: #f8fafc;
+        cursor: pointer;
+        transition: all 0.15s ease;
+        margin-bottom: 16px;
+      }
 
-    .upload-zone p {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--ink);
-    }
+      .upload-zone:hover {
+        border-color: var(--primary);
+        background: var(--primary-soft);
+      }
 
-    .upload-zone small {
-      font-size: 11.5px;
-      color: var(--muted);
-    }
+      .upload-zone p {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--ink);
+      }
 
-    .file-pill {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--accent-soft);
-      border: 1px solid #fcd34d;
-      color: #78350f;
-      padding: 8px 12px;
-      border-radius: 10px;
-      font-size: 12.5px;
-      font-weight: 700;
-      margin-bottom: 16px;
-    }
+      .upload-zone small {
+        font-size: 11.5px;
+        color: var(--muted);
+      }
 
-    .file-pill button {
-      background: none;
-      border: none;
-      color: #92400e;
-      font-weight: 800;
-      cursor: pointer;
-      font-size: 14px;
-    }
+      .file-pill {
+        display: none;
+        align-items: center;
+        justify-content: space-between;
+        background: var(--accent-soft);
+        border: 1px solid #fcd34d;
+        color: #78350f;
+        padding: 8px 12px;
+        border-radius: 10px;
+        font-size: 12.5px;
+        font-weight: 700;
+        margin-bottom: 16px;
+      }
 
-    /* Interactive Sketchpad */
-    .sketch-box {
-      display: none;
-      border: 1.5px solid var(--line);
-      border-radius: 12px;
-      overflow: hidden;
-      margin-bottom: 16px;
-      background: #fff;
-    }
+      .file-pill button {
+        background: none;
+        border: none;
+        color: #92400e;
+        font-weight: 800;
+        cursor: pointer;
+        font-size: 14px;
+      }
 
-    .sketch-toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 12px;
-      background: #f8fafc;
-      border-bottom: 1px solid var(--line);
-    }
+      /* Interactive Sketchpad */
+      .sketch-box {
+        display: none;
+        border: 1.5px solid var(--line);
+        border-radius: 12px;
+        overflow: hidden;
+        margin-bottom: 16px;
+        background: #fff;
+      }
 
-    .pen-colors {
-      display: flex;
-      gap: 6px;
-    }
+      .sketch-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 8px 12px;
+        background: #f8fafc;
+        border-bottom: 1px solid var(--line);
+      }
 
-    .color-dot {
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      border: 2px solid transparent;
-      cursor: pointer;
-    }
+      .pen-colors {
+        display: flex;
+        gap: 6px;
+      }
 
-    .color-dot.active {
-      transform: scale(1.15);
-      border-color: #94a3b8;
-    }
+      .color-dot {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        border: 2px solid transparent;
+        cursor: pointer;
+      }
 
-    .clear-sketch-btn {
-      font-size: 12px;
-      font-weight: 700;
-      color: #dc2626;
-      background: #fee2e2;
-      border: none;
-      padding: 4px 10px;
-      border-radius: 6px;
-      cursor: pointer;
-    }
+      .color-dot.active {
+        transform: scale(1.15);
+        border-color: #94a3b8;
+      }
 
-    #sketch-canvas {
-      display: block;
-      width: 100%;
-      height: 170px;
-      cursor: crosshair;
-      touch-action: none;
-      background: #ffffff;
-    }
+      .clear-sketch-btn {
+        font-size: 12px;
+        font-weight: 700;
+        color: #dc2626;
+        background: #fee2e2;
+        border: none;
+        padding: 4px 10px;
+        border-radius: 6px;
+        cursor: pointer;
+      }
 
-    /* Submit CTA */
-    .submit-btn {
-      width: 100%;
-      padding: 14px;
-      border: none;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--primary), #6366f1);
-      color: #fff;
-      font-family: inherit;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 6px 18px rgba(79, 70, 229, 0.28);
-      transition: transform 0.12s ease, opacity 0.15s ease;
-    }
+      #sketch-canvas {
+        display: block;
+        width: 100%;
+        height: 170px;
+        cursor: crosshair;
+        touch-action: none;
+        background: #ffffff;
+      }
 
-    .submit-btn:hover:not(:disabled) {
-      transform: translateY(-1px);
-    }
+      /* Submit CTA */
+      .submit-btn {
+        width: 100%;
+        padding: 14px;
+        border: none;
+        border-radius: 12px;
+        background: linear-gradient(135deg, var(--primary), #6366f1);
+        color: #fff;
+        font-family: inherit;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: 0 6px 18px rgba(79, 70, 229, 0.28);
+        transition:
+          transform 0.12s ease,
+          opacity 0.15s ease;
+      }
 
-    .submit-btn:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
+      .submit-btn:hover:not(:disabled) {
+        transform: translateY(-1px);
+      }
 
-    /* Sample Chips */
-    .samples {
-      margin-top: 18px;
-      padding-top: 14px;
-      border-top: 1px solid var(--line);
-    }
+      .submit-btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
 
-    .chip-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
+      /* Sample Chips */
+      .samples {
+        margin-top: 18px;
+        padding-top: 14px;
+        border-top: 1px solid var(--line);
+      }
 
-    .sample-chip {
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--ink);
-      background: #f1f5f9;
-      border: 1px solid transparent;
-      padding: 6px 10px;
-      border-radius: 8px;
-      cursor: pointer;
-      text-align: left;
-      transition: all 0.15s ease;
-    }
+      .chip-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
 
-    .sample-chip:hover {
-      background: var(--primary-soft);
-      border-color: #c7d2fe;
-      color: var(--primary-dark);
-    }
+      .sample-chip {
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--ink);
+        background: #f1f5f9;
+        border: 1px solid transparent;
+        padding: 6px 10px;
+        border-radius: 8px;
+        cursor: pointer;
+        text-align: left;
+        transition: all 0.15s ease;
+      }
 
-    /* Right Panel: Whiteboard Explanation Slate */
-    .slate-card {
-      background-color: #ffffff;
-      background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
-      background-size: 20px 20px;
-      border: 1.5px solid #cbd5e1;
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-md);
-      min-height: 560px;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
+      .sample-chip:hover {
+        background: var(--primary-soft);
+        border-color: #c7d2fe;
+        color: var(--primary-dark);
+      }
 
-    .slate-header {
-      background: rgba(255, 255, 255, 0.95);
-      border-bottom: 1px solid var(--line);
-      padding: 14px 20px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
+      /* Right Panel: Whiteboard Explanation Slate */
+      .slate-card {
+        background-color: #ffffff;
+        background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+        background-size: 20px 20px;
+        border: 1.5px solid #cbd5e1;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-md);
+        min-height: 560px;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
 
-    .slate-title-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+      .slate-header {
+        background: rgba(255, 255, 255, 0.95);
+        border-bottom: 1px solid var(--line);
+        padding: 14px 20px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
 
-    .slate-title {
-      font-family: 'Caveat', cursive;
-      font-size: 28px;
-      font-weight: 700;
-      color: var(--ink);
-      line-height: 1;
-    }
+      .slate-title-wrap {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
 
-    .mode-pill-tag {
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      background: var(--primary-soft);
-      color: var(--primary);
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
+      .slate-title {
+        font-family: "Caveat", cursive;
+        font-size: 28px;
+        font-weight: 700;
+        color: var(--ink);
+        line-height: 1;
+      }
 
-    .slate-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+      .mode-pill-tag {
+        font-size: 11px;
+        font-weight: 800;
+        text-transform: uppercase;
+        background: var(--primary-soft);
+        color: var(--primary);
+        padding: 4px 10px;
+        border-radius: 999px;
+      }
 
-    .tool-btn {
-      border: 1px solid var(--line);
-      background: #fff;
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
+      .slate-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
 
-    .tool-btn:hover {
-      background: #f1f5f9;
-    }
+      .tool-btn {
+        border: 1px solid var(--line);
+        background: #fff;
+        color: var(--ink);
+        font-family: inherit;
+        font-size: 12.5px;
+        font-weight: 700;
+        padding: 6px 12px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.15s ease;
+      }
 
-    .tool-btn.speaking {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: #92400e;
-    }
+      .tool-btn:hover {
+        background: #f1f5f9;
+      }
 
-    .slate-body {
-      padding: 26px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-    }
+      .tool-btn.speaking {
+        background: var(--accent-soft);
+        border-color: var(--accent);
+        color: #92400e;
+      }
 
-    /* Empty State */
-    .empty-state {
-      margin: auto;
-      text-align: center;
-      max-width: 420px;
-      background: rgba(255, 255, 255, 0.92);
-      padding: 28px;
-      border-radius: 16px;
-      border: 1px solid var(--line);
-    }
+      .slate-body {
+        padding: 26px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
 
-    .empty-icon {
-      width: 52px;
-      height: 52px;
-      margin: 0 auto 14px;
-      border-radius: 14px;
-      background: var(--primary-soft);
-      color: var(--primary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 24px;
-    }
+      /* Empty State */
+      .empty-state {
+        margin: auto;
+        text-align: center;
+        max-width: 420px;
+        background: rgba(255, 255, 255, 0.92);
+        padding: 28px;
+        border-radius: 16px;
+        border: 1px solid var(--line);
+      }
 
-    .empty-state h3 {
-      font-size: 18px;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
+      .empty-icon {
+        width: 52px;
+        height: 52px;
+        margin: 0 auto 14px;
+        border-radius: 14px;
+        background: var(--primary-soft);
+        color: var(--primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+      }
 
-    .empty-state p {
-      font-size: 13.5px;
-      color: var(--muted);
-      line-height: 1.55;
-    }
+      .empty-state h3 {
+        font-size: 18px;
+        font-weight: 800;
+        margin-bottom: 6px;
+      }
 
-    /* Output Content */
-    #ai-answer-content {
-      display: none;
-      background: rgba(255, 255, 255, 0.96);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 22px 24px;
-      font-size: 15.5px;
-      line-height: 1.75;
-      color: var(--ink);
-      white-space: pre-wrap;
-      box-shadow: var(--shadow-sm);
-    }
+      .empty-state p {
+        font-size: 13.5px;
+        color: var(--muted);
+        line-height: 1.55;
+      }
 
-    .answer-heading {
-      display: inline-block;
-      font-weight: 800;
-      color: var(--primary-dark);
-      background: var(--primary-soft);
-      padding: 2px 10px;
-      border-radius: 6px;
-      margin-top: 6px;
-      font-size: 14px;
-      letter-spacing: 0.3px;
-    }
+      /* Output Content */
+      #ai-answer-content {
+        display: none;
+        background: rgba(255, 255, 255, 0.96);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 22px 24px;
+        font-size: 15.5px;
+        line-height: 1.75;
+        color: var(--ink);
+        white-space: pre-wrap;
+        box-shadow: var(--shadow-sm);
+      }
 
-    /* Loading Skeleton */
-    .loader-box {
-      display: none;
-      background: rgba(255, 255, 255, 0.95);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 24px;
-    }
+      .answer-heading {
+        display: inline-block;
+        font-weight: 800;
+        color: var(--primary-dark);
+        background: var(--primary-soft);
+        padding: 2px 10px;
+        border-radius: 6px;
+        margin-top: 6px;
+        font-size: 14px;
+        letter-spacing: 0.3px;
+      }
 
-    .loader-text {
-      font-weight: 700;
-      color: var(--primary);
-      font-size: 14px;
-      margin-bottom: 14px;
-    }
+      /* Loading Skeleton */
+      .loader-box {
+        display: none;
+        background: rgba(255, 255, 255, 0.95);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 24px;
+      }
 
-    .shimmer {
-      height: 14px;
-      border-radius: 6px;
-      background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
-      background-size: 200% 100%;
-      animation: shimmer 1.2s infinite;
-      margin-bottom: 10px;
-    }
+      .loader-text {
+        font-weight: 700;
+        color: var(--primary);
+        font-size: 14px;
+        margin-bottom: 14px;
+      }
 
-    @keyframes shimmer {
-      0% { background-position: 200% 0; }
-      100% { background-position: -200% 0; }
-    }
-  </style>
-</head>
-<body>
+      .shimmer {
+        height: 14px;
+        border-radius: 6px;
+        background: linear-gradient(
+          90deg,
+          #e2e8f0 25%,
+          #f1f5f9 50%,
+          #e2e8f0 75%
+        );
+        background-size: 200% 100%;
+        animation: shimmer 1.2s infinite;
+        margin-bottom: 10px;
+      }
 
-  <!-- Top Navbar -->
-  <header class="navbar">
-    <div class="nav-inner">
-      <a href="#" class="brand">
-        <div class="brand-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="4" width="18" height="12" rx="2"></rect>
-            <path d="M8 20h8"></path>
-            <path d="M12 16v4"></path>
-            <path d="M8 10l2.5 2.5L16 7"></path>
-          </svg>
-        </div>
-        <span class="brand-name">StudySlate</span>
-        <span class="brand-badge">AI TUTOR</span>
-      </a>
-      <div class="nav-status">
-        <span class="status-dot"></span>
-        <span>Live Whiteboard Ready</span>
-      </div>
-    </div>
-  </header>
-
-  <!-- Hero Strip -->
-  <section class="hero-strip">
-    <div>
-      <h1 class="hero-title">From Confusion to <span>Crystal Clarity.</span></h1>
-      <p class="hero-sub">Ask any concept, upload your notes, or sketch a diagram on the slate for step-by-step explanations.</p>
-    </div>
-  </section>
-
-  <!-- Split Workspace -->
-  <main class="workspace">
-    <!-- Left Control Studio -->
-    <section class="card">
-      <span class="section-label">1. Select Learning Mode</span>
-      <div class="mode-grid" id="mode-tabs">
-        <button type="button" class="mode-btn active" data-mode="topic">
-          <strong>📖 Topic</strong>
-          <span>Deep Concept</span>
-        </button>
-        <button type="button" class="mode-btn" data-mode="exam">
-          <strong>⚡ Exam Prep</strong>
-          <span>Crisp Notes</span>
-        </button>
-        <button type="button" class="mode-btn" data-mode="homework">
-          <strong>✏️ Homework</strong>
-          <span>Step-by-Step</span>
-        </button>
-      </div>
-
-      <span class="section-label">2. Ask Your Question</span>
-      <div class="prompt-wrap">
-        <textarea id="question-input" maxlength="4000" placeholder="Type your question here... (e.g., Explain Ohm's Law with an example)"></textarea>
-        <div class="prompt-footer">
-          <div class="lang-picker">
-            <span>🌐</span>
-            <select id="lesson-language" aria-label="Language">
-              <option value="English" selected>English</option>
-              <option value="Hindi">हिन्दी (Hindi)</option>
-              <option value="Hinglish">Hinglish</option>
-              <option value="Spanish">Español</option>
-              <option value="French">Français</option>
-              <option value="German">Deutsch</option>
-            </select>
+      @keyframes shimmer {
+        0% {
+          background-position: 200% 0;
+        }
+        100% {
+          background-position: -200% 0;
+        }
+      }
+     
+    </style>
+  </head>
+  <body>
+    <!-- Top Navbar -->
+    <header class="navbar">
+      <div class="nav-inner">
+        <a href="#" class="brand">
+          <div class="brand-icon">
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="3" y="4" width="18" height="12" rx="2"></rect>
+              <path d="M8 20h8"></path>
+              <path d="M12 16v4"></path>
+              <path d="M8 10l2.5 2.5L16 7"></path>
+            </svg>
           </div>
-          <span id="char-count" style="font-size:11.5px; color:var(--muted);">0 / 4000</span>
+          <span class="brand-name">StudySlate</span>
+          <span class="brand-badge">AI TUTOR</span>
+        </a>
+        <div class="nav-status">
+          <span class="status-dot"></span>
+          <span>Live Whiteboard Ready</span>
         </div>
       </div>
+    </header>
 
-      <span class="section-label">3. Visual Input (Optional)</span>
-      <div class="visual-tabs">
-        <button type="button" class="v-tab active" id="tab-upload">📎 Upload Photo / File</button>
-        <button type="button" class="v-tab" id="tab-sketch">🎨 Draw on Slate</button>
-      </div>
-
-      <!-- File Upload Panel -->
-      <div id="panel-upload">
-        <div class="upload-zone" id="upload-zone">
-          <p>Click to attach homework photo, diagram, or notes</p>
-          <small>Supports PNG, JPG, WEBP, PDF, TXT</small>
-        </div>
-        <div class="file-pill" id="file-pill">
-          <span id="file-name-text">Attached file</span>
-          <button type="button" id="remove-file-btn" title="Remove file">✕</button>
-        </div>
-        <input id="file-input" type="file" hidden accept=".pdf,.png,.jpg,.jpeg,.webp,.txt,.md,.csv,image/*,application/pdf,text/plain" />
-      </div>
-
-      <!-- Interactive Canvas Sketchpad Panel -->
-      <div class="sketch-box" id="panel-sketch">
-        <div class="sketch-toolbar">
-          <div class="pen-colors">
-            <button type="button" class="color-dot active" data-color="#0f172a" style="background:#0f172a;" title="Black Ink"></button>
-            <button type="button" class="color-dot" data-color="#4f46e5" style="background:#4f46e5;" title="Indigo Ink"></button>
-            <button type="button" class="color-dot" data-color="#dc2626" style="background:#dc2626;" title="Red Ink"></button>
-            <button type="button" class="color-dot" data-color="#059669" style="background:#059669;" title="Green Ink"></button>
-          </div>
-          <button type="button" class="clear-sketch-btn" id="clear-sketch-btn">Clear Drawing</button>
-        </div>
-        <canvas id="sketch-canvas"></canvas>
-      </div>
-
-      <button type="button" id="start-btn" class="submit-btn">Explain Step-by-Step →</button>
-
-      <!-- Sample Questions -->
-      <div class="samples">
-        <span class="section-label">Quick Try Examples</span>
-        <div class="chip-list">
-          <button type="button" class="sample-chip">What is Ohm's Law?</button>
-          <button type="button" class="sample-chip">Explain Data Structures simply</button>
-          <button type="button" class="sample-chip">How does Photosynthesis work?</button>
-          <button type="button" class="sample-chip">Solve: 2x + 5 = 19</button>
-        </div>
+    <!-- Hero Strip -->
+    <section class="hero-strip">
+      <div>
+        <h1 class="hero-title">
+          From Confusion to <span>Crystal Clarity.</span>
+        </h1>
+        <p class="hero-sub">
+          Ask any concept, upload your notes, or sketch a diagram on the slate
+          for step-by-step explanations.
+        </p>
       </div>
     </section>
 
-    <!-- Right Whiteboard Explanation Slate -->
-    <section class="slate-card">
-      <div class="slate-header">
-        <div class="slate-title-wrap">
-          <h2 class="slate-title">Whiteboard Explanation</h2>
-          <span class="mode-pill-tag" id="active-mode-badge">TOPIC MODE</span>
-        </div>
-        <div class="slate-actions">
-          <button type="button" class="tool-btn" id="listen-btn">🔊 Listen</button>
-          <button type="button" class="tool-btn" id="copy-btn">📋 Copy</button>
-          <button type="button" class="tool-btn" id="clear-btn">✕ Clear</button>
-        </div>
-      </div>
-
-      <div class="slate-body">
-        <!-- Empty State -->
-        <div class="empty-state" id="empty-state">
-          <div class="empty-icon">✨</div>
-          <h3>Your StudySlate is Ready</h3>
-          <p>Type any topic, upload a photo of your notes, or switch to <strong>Draw on Slate</strong> to sketch a diagram. Your AI tutor will break it down step-by-step right here.</p>
+    <!-- Split Workspace -->
+    <main class="workspace">
+      <!-- Left Control Studio -->
+      <section class="card">
+        <span class="section-label">1. Select Learning Mode</span>
+        <div class="mode-grid" id="mode-tabs">
+          <button type="button" class="mode-btn active" data-mode="topic">
+            <strong>📖 Topic</strong>
+            <span>Deep Concept</span>
+          </button>
+          <button type="button" class="mode-btn" data-mode="exam">
+            <strong>⚡ Exam Prep</strong>
+            <span>Crisp Notes</span>
+          </button>
+          <button type="button" class="mode-btn" data-mode="homework">
+            <strong>✏️ Homework</strong>
+            <span>Step-by-Step</span>
+          </button>
         </div>
 
-        <!-- Loading Shimmer -->
-        <div class="loader-box" id="loader-box">
-          <div class="loader-text">✍️ Tutor is writing your explanation on the slate...</div>
-          <div class="shimmer" style="width: 65%;"></div>
-          <div class="shimmer" style="width: 92%;"></div>
-          <div class="shimmer" style="width: 85%;"></div>
-          <div class="shimmer" style="width: 74%;"></div>
+        <span class="section-label">2. Ask Your Question</span>
+        <div class="prompt-wrap">
+          <textarea
+            id="question-input"
+            maxlength="4000"
+            placeholder="Type your question here... (e.g., Explain Ohm's Law with an example)"
+          ></textarea>
+          <div class="prompt-footer">
+            <div class="lang-picker">
+              <span>🌐</span>
+              <select id="lesson-language" aria-label="Language">
+                <option value="English" selected>English</option>
+                <option value="Hindi">हिन्दी (Hindi)</option>
+                <option value="Hinglish">Hinglish</option>
+                <option value="Spanish">Español</option>
+                <option value="French">Français</option>
+                <option value="German">Deutsch</option>
+              </select>
+            </div>
+            <span id="char-count" style="font-size: 11.5px; color: var(--muted)"
+              >0 / 4000</span
+            >
+          </div>
         </div>
 
-        <!-- AI Output -->
-        <div id="ai-answer-content"></div>
-      </div>
-    </section>
-  </main>
+        <span class="section-label">3. Visual Input (Optional)</span>
+        <div class="visual-tabs">
+          <button type="button" class="v-tab active" id="tab-upload">
+            📎 Upload Photo / File
+          </button>
+          <button type="button" class="v-tab" id="tab-sketch">
+            🎨 Draw on Slate
+          </button>
+        </div>
 
-  <script>
-    // Relative path works seamlessly on both localhost:5000 and Google Cloud Run
-    const BACKEND_URL = '/api/ask';
+        <!-- File Upload Panel -->
+        <div id="panel-upload">
+          <div class="upload-zone" id="upload-zone">
+            <p>Click to attach homework photo, diagram, or notes</p>
+            <small>Supports PNG, JPG, WEBP, PDF, TXT</small>
+          </div>
+          <div class="file-pill" id="file-pill">
+            <span id="file-name-text">Attached file</span>
+            <button type="button" id="remove-file-btn" title="Remove file">
+              ✕
+            </button>
+          </div>
+          <input
+            id="file-input"
+            type="file"
+            hidden
+            accept=".pdf,.png,.jpg,.jpeg,.webp,.txt,.md,.csv,image/*,application/pdf,text/plain"
+          />
+        </div>
 
-    let currentMode = 'topic';
-    let attachedFileBase64 = null;
-    let activeVisualTab = 'upload';
-    let hasDrawing = false;
-    let rawAnswerText = '';
+        <!-- Interactive Canvas Sketchpad Panel -->
+        <div class="sketch-box" id="panel-sketch">
+          <div class="sketch-toolbar">
+            <div class="pen-colors">
+              <button
+                type="button"
+                class="color-dot active"
+                data-color="#0f172a"
+                style="background: #0f172a"
+                title="Black Ink"
+              ></button>
+              <button
+                type="button"
+                class="color-dot"
+                data-color="#4f46e5"
+                style="background: #4f46e5"
+                title="Indigo Ink"
+              ></button>
+              <button
+                type="button"
+                class="color-dot"
+                data-color="#dc2626"
+                style="background: #dc2626"
+                title="Red Ink"
+              ></button>
+              <button
+                type="button"
+                class="color-dot"
+                data-color="#059669"
+                style="background: #059669"
+                title="Green Ink"
+              ></button>
+            </div>
+            <button
+              type="button"
+              class="clear-sketch-btn"
+              id="clear-sketch-btn"
+            >
+              Clear Drawing
+            </button>
+          </div>
+          <canvas id="sketch-canvas"></canvas>
+        </div>
 
-    const questionInput = document.getElementById('question-input');
-    const charCount = document.getElementById('char-count');
-    const startBtn = document.getElementById('start-btn');
-    const langSelect = document.getElementById('lesson-language');
-    const activeModeBadge = document.getElementById('active-mode-badge');
+        <button type="button" id="start-btn" class="submit-btn">
+          Explain Step-by-Step →
+        </button>
 
-    const emptyState = document.getElementById('empty-state');
-    const loaderBox = document.getElementById('loader-box');
-    const answerContent = document.getElementById('ai-answer-content');
+        <!-- Sample Questions -->
+        <div class="samples">
+          <span class="section-label">Quick Try Examples</span>
+          <div class="chip-list">
+            <button type="button" class="sample-chip">
+              What is Ohm's Law?
+            </button>
+            <button type="button" class="sample-chip">
+              Explain Data Structures simply
+            </button>
+            <button type="button" class="sample-chip">
+              How does Photosynthesis work?
+            </button>
+            <button type="button" class="sample-chip">
+              Solve: 2x + 5 = 19
+            </button>
+          </div>
+        </div>
+      </section>
 
-    // Mode Switching
-    document.querySelectorAll('.mode-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentMode = btn.dataset.mode;
-        activeModeBadge.innerText = `${currentMode.toUpperCase()} MODE`;
+      <!-- Right Whiteboard Explanation Slate -->
+      <section class="slate-card">
+        <div class="slate-header">
+          <div class="slate-title-wrap">
+            <h2 class="slate-title">Whiteboard Explanation</h2>
+            <span class="mode-pill-tag" id="active-mode-badge">TOPIC MODE</span>
+          </div>
+          <div class="slate-actions">
+            <button type="button" class="tool-btn" id="listen-btn">
+              🔊 Listen
+            </button>
+            <button type="button" class="tool-btn" id="copy-btn">
+              📋 Copy
+            </button>
+            <button type="button" class="tool-btn" id="clear-btn">
+              ✕ Clear
+            </button>
+          </div>
+        </div>
+
+        <div class="slate-body">
+          <!-- Empty State -->
+          <div class="empty-state" id="empty-state">
+            <div class="empty-icon">✨</div>
+            <h3>Your StudySlate is Ready</h3>
+            <p>
+              Type any topic, upload a photo of your notes, or switch to
+              <strong>Draw on Slate</strong> to sketch a diagram. Your AI tutor
+              will break it down step-by-step right here.
+            </p>
+          </div>
+
+          <!-- Loading Shimmer -->
+          <div class="loader-box" id="loader-box">
+            <div class="loader-text">
+              ✍️ Tutor is writing your explanation on the slate...
+            </div>
+            <div class="shimmer" style="width: 65%"></div>
+            <div class="shimmer" style="width: 92%"></div>
+            <div class="shimmer" style="width: 85%"></div>
+            <div class="shimmer" style="width: 74%"></div>
+          </div>
+
+          <!-- AI Output -->
+          <div id="ai-answer-content"></div>
+        </div>
+      </section>
+    </main>
+   <section style="max-width:1100px;margin:40px auto;padding:30px;text-align:center;background:#f1efff;border-radius:18px;">
+  <h2>🚀 Explore Interactive STEM Labs</h2>
+  <p>Learn Physics, Electronics and Mathematics through live simulations, quizzes and AI assistance.</p>
+
+  <a href="/edusim/" target="_blank" rel="noopener noreferrer"
+     style="display:inline-block;margin-top:15px;padding:14px 28px;background:#6546d7;color:white;text-decoration:none;border-radius:10px;font-weight:700;">
+    Launch EduSim AI →
+  </a>
+</section>
+    <script>
+      // Relative path works seamlessly on both localhost:5000 and Google Cloud Run
+      const BACKEND_URL = "/api/ask";
+
+      let currentMode = "topic";
+      let attachedFileBase64 = null;
+      let activeVisualTab = "upload";
+      let hasDrawing = false;
+      let rawAnswerText = "";
+
+      const questionInput = document.getElementById("question-input");
+      const charCount = document.getElementById("char-count");
+      const startBtn = document.getElementById("start-btn");
+      const langSelect = document.getElementById("lesson-language");
+      const activeModeBadge = document.getElementById("active-mode-badge");
+
+      const emptyState = document.getElementById("empty-state");
+      const loaderBox = document.getElementById("loader-box");
+      const answerContent = document.getElementById("ai-answer-content");
+
+      // Mode Switching
+      document.querySelectorAll(".mode-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document
+            .querySelectorAll(".mode-btn")
+            .forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          currentMode = btn.dataset.mode;
+          activeModeBadge.innerText = `${currentMode.toUpperCase()} MODE`;
+        });
       });
-    });
 
-    // Character Counter
-    questionInput.addEventListener('input', () => {
-      charCount.innerText = `${questionInput.value.length} / 4000`;
-    });
-
-    // Quick Sample Chips
-    document.querySelectorAll('.sample-chip').forEach(chip => {
-      chip.addEventListener('click', () => {
-        questionInput.value = chip.innerText;
+      // Character Counter
+      questionInput.addEventListener("input", () => {
         charCount.innerText = `${questionInput.value.length} / 4000`;
-        questionInput.focus();
       });
-    });
 
-    // Visual Tabs (Upload vs Sketchpad)
-    const tabUpload = document.getElementById('tab-upload');
-    const tabSketch = document.getElementById('tab-sketch');
-    const panelUpload = document.getElementById('panel-upload');
-    const panelSketch = document.getElementById('panel-sketch');
-
-    tabUpload.addEventListener('click', () => {
-      activeVisualTab = 'upload';
-      tabUpload.classList.add('active');
-      tabSketch.classList.remove('active');
-      panelUpload.style.display = 'block';
-      panelSketch.style.display = 'none';
-    });
-
-    tabSketch.addEventListener('click', () => {
-      activeVisualTab = 'sketch';
-      tabSketch.classList.add('active');
-      tabUpload.classList.remove('active');
-      panelSketch.style.display = 'block';
-      panelUpload.style.display = 'none';
-      resizeCanvas();
-    });
-
-    // File Upload Handling
-    const uploadZone = document.getElementById('upload-zone');
-    const fileInput = document.getElementById('file-input');
-    const filePill = document.getElementById('file-pill');
-    const fileNameText = document.getElementById('file-name-text');
-    const removeFileBtn = document.getElementById('remove-file-btn');
-
-    uploadZone.addEventListener('click', () => fileInput.click());
-
-    fileInput.addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        attachedFileBase64 = reader.result;
-        fileNameText.innerText = `📄 ${file.name}`;
-        uploadZone.style.display = 'none';
-        filePill.style.display = 'flex';
-      };
-      reader.readAsDataURL(file);
-    });
-
-    removeFileBtn.addEventListener('click', () => {
-      attachedFileBase64 = null;
-      fileInput.value = '';
-      filePill.style.display = 'none';
-      uploadZone.style.display = 'block';
-    });
-
-    // Interactive Sketchpad Canvas
-    const canvas = document.getElementById('sketch-canvas');
-    const ctx = canvas.getContext('2d');
-    let isDrawing = false;
-    let penColor = '#0f172a';
-
-    function fillCanvasWhite() {
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-    }
-
-    function resizeCanvas() {
-      const rect = canvas.getBoundingClientRect();
-      if (rect.width === 0) return;
-      if (canvas.width !== Math.floor(rect.width)) {
-        canvas.width = Math.floor(rect.width);
-        canvas.height = 170;
-        fillCanvasWhite();
-        hasDrawing = false;
-      }
-    }
-
-    function getPos(e) {
-      const rect = canvas.getBoundingClientRect();
-      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-      return {
-        x: clientX - rect.left,
-        y: clientY - rect.top
-      };
-    }
-
-    function startDraw(e) {
-      isDrawing = true;
-      hasDrawing = true;
-      const pos = getPos(e);
-      ctx.beginPath();
-      ctx.moveTo(pos.x, pos.y);
-    }
-
-    function draw(e) {
-      if (!isDrawing) return;
-      e.preventDefault();
-      const pos = getPos(e);
-      ctx.lineWidth = 3;
-      ctx.lineCap = 'round';
-      ctx.strokeStyle = penColor;
-      ctx.lineTo(pos.x, pos.y);
-      ctx.stroke();
-    }
-
-    function endDraw() {
-      isDrawing = false;
-    }
-
-    canvas.addEventListener('mousedown', startDraw);
-    canvas.addEventListener('mousemove', draw);
-    canvas.addEventListener('mouseup', endDraw);
-    canvas.addEventListener('mouseleave', endDraw);
-
-    canvas.addEventListener('touchstart', startDraw, { passive: false });
-    canvas.addEventListener('touchmove', draw, { passive: false });
-    canvas.addEventListener('touchend', endDraw);
-
-    document.querySelectorAll('.color-dot').forEach(dot => {
-      dot.addEventListener('click', () => {
-        document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('active'));
-        dot.classList.add('active');
-        penColor = dot.dataset.color;
+      // Quick Sample Chips
+      document.querySelectorAll(".sample-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          questionInput.value = chip.innerText;
+          charCount.innerText = `${questionInput.value.length} / 4000`;
+          questionInput.focus();
+        });
       });
-    });
 
-    document.getElementById('clear-sketch-btn').addEventListener('click', () => {
-      fillCanvasWhite();
-      hasDrawing = false;
-    });
+      // Visual Tabs (Upload vs Sketchpad)
+      const tabUpload = document.getElementById("tab-upload");
+      const tabSketch = document.getElementById("tab-sketch");
+      const panelUpload = document.getElementById("panel-upload");
+      const panelSketch = document.getElementById("panel-sketch");
 
-    // Format plain text nicely on the whiteboard
-    function formatWhiteboardText(text) {
-      const escaped = text
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;');
+      tabUpload.addEventListener("click", () => {
+        activeVisualTab = "upload";
+        tabUpload.classList.add("active");
+        tabSketch.classList.remove("active");
+        panelUpload.style.display = "block";
+        panelSketch.style.display = "none";
+      });
 
-      return escaped
-        .split('\n')
-        .map(line => {
-          const trimmed = line.trim();
-          if (trimmed.length > 2 && trimmed.length <= 45 && trimmed === trimmed.toUpperCase() && /[A-Z]/.test(trimmed)) {
-            return `<span class="answer-heading">${trimmed}</span>`;
-          }
-          return line;
-        })
-        .join('\n');
-    }
+      tabSketch.addEventListener("click", () => {
+        activeVisualTab = "sketch";
+        tabSketch.classList.add("active");
+        tabUpload.classList.remove("active");
+        panelSketch.style.display = "block";
+        panelUpload.style.display = "none";
+        resizeCanvas();
+      });
 
-    // Ask Backend API
-    async function askBackend() {
-      const question = questionInput.value.trim();
-      let imagePayload = null;
+      // File Upload Handling
+      const uploadZone = document.getElementById("upload-zone");
+      const fileInput = document.getElementById("file-input");
+      const filePill = document.getElementById("file-pill");
+      const fileNameText = document.getElementById("file-name-text");
+      const removeFileBtn = document.getElementById("remove-file-btn");
 
-      if (activeVisualTab === 'upload' && attachedFileBase64) {
-        imagePayload = attachedFileBase64;
-      } else if (activeVisualTab === 'sketch' && hasDrawing) {
-        imagePayload = canvas.toDataURL('image/png');
+      uploadZone.addEventListener("click", () => fileInput.click());
+
+      fileInput.addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          attachedFileBase64 = reader.result;
+          fileNameText.innerText = `📄 ${file.name}`;
+          uploadZone.style.display = "none";
+          filePill.style.display = "flex";
+        };
+        reader.readAsDataURL(file);
+      });
+
+      removeFileBtn.addEventListener("click", () => {
+        attachedFileBase64 = null;
+        fileInput.value = "";
+        filePill.style.display = "none";
+        uploadZone.style.display = "block";
+      });
+
+      // Interactive Sketchpad Canvas
+      const canvas = document.getElementById("sketch-canvas");
+      const ctx = canvas.getContext("2d");
+      let isDrawing = false;
+      let penColor = "#0f172a";
+
+      function fillCanvasWhite() {
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
       }
 
-      if (!question && !imagePayload) {
-        questionInput.focus();
-        return;
+      function resizeCanvas() {
+        const rect = canvas.getBoundingClientRect();
+        if (rect.width === 0) return;
+        if (canvas.width !== Math.floor(rect.width)) {
+          canvas.width = Math.floor(rect.width);
+          canvas.height = 170;
+          fillCanvasWhite();
+          hasDrawing = false;
+        }
       }
 
-      window.speechSynthesis.cancel();
-      listenBtn.classList.remove('speaking');
-      listenBtn.innerText = '🔊 Listen';
+      function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: clientX - rect.left,
+          y: clientY - rect.top,
+        };
+      }
 
-      startBtn.disabled = true;
-      startBtn.innerText = 'Thinking...';
-      emptyState.style.display = 'none';
-      answerContent.style.display = 'none';
-      loaderBox.style.display = 'block';
+      function startDraw(e) {
+        isDrawing = true;
+        hasDrawing = true;
+        const pos = getPos(e);
+        ctx.beginPath();
+        ctx.moveTo(pos.x, pos.y);
+      }
 
-      try {
-        const res = await fetch(BACKEND_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            question,
-            mode: currentMode,
-            language: langSelect.value,
-            boardImageBase64: imagePayload
-          })
+      function draw(e) {
+        if (!isDrawing) return;
+        e.preventDefault();
+        const pos = getPos(e);
+        ctx.lineWidth = 3;
+        ctx.lineCap = "round";
+        ctx.strokeStyle = penColor;
+        ctx.lineTo(pos.x, pos.y);
+        ctx.stroke();
+      }
+
+      function endDraw() {
+        isDrawing = false;
+      }
+
+      canvas.addEventListener("mousedown", startDraw);
+      canvas.addEventListener("mousemove", draw);
+      canvas.addEventListener("mouseup", endDraw);
+      canvas.addEventListener("mouseleave", endDraw);
+
+      canvas.addEventListener("touchstart", startDraw, { passive: false });
+      canvas.addEventListener("touchmove", draw, { passive: false });
+      canvas.addEventListener("touchend", endDraw);
+
+      document.querySelectorAll(".color-dot").forEach((dot) => {
+        dot.addEventListener("click", () => {
+          document
+            .querySelectorAll(".color-dot")
+            .forEach((d) => d.classList.remove("active"));
+          dot.classList.add("active");
+          penColor = dot.dataset.color;
+        });
+      });
+
+      document
+        .getElementById("clear-sketch-btn")
+        .addEventListener("click", () => {
+          fillCanvasWhite();
+          hasDrawing = false;
         });
 
-        const data = await res.json();
-        loaderBox.style.display = 'none';
-        answerContent.style.display = 'block';
+      // Format plain text nicely on the whiteboard
+      function formatWhiteboardText(text) {
+        const escaped = text
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
 
-        if (data.success) {
-          rawAnswerText = data.answer;
-          answerContent.innerHTML = formatWhiteboardText(rawAnswerText);
-        } else {
-          rawAnswerText = 'Error: ' + (data.error || 'Could not generate explanation.');
-          answerContent.innerText = rawAnswerText;
+        return escaped
+          .split("\n")
+          .map((line) => {
+            const trimmed = line.trim();
+            if (
+              trimmed.length > 2 &&
+              trimmed.length <= 45 &&
+              trimmed === trimmed.toUpperCase() &&
+              /[A-Z]/.test(trimmed)
+            ) {
+              return `<span class="answer-heading">${trimmed}</span>`;
+            }
+            return line;
+          })
+          .join("\n");
+      }
+
+      // Ask Backend API
+      async function askBackend() {
+        const question = questionInput.value.trim();
+        let imagePayload = null;
+
+        if (activeVisualTab === "upload" && attachedFileBase64) {
+          imagePayload = attachedFileBase64;
+        } else if (activeVisualTab === "sketch" && hasDrawing) {
+          imagePayload = canvas.toDataURL("image/png");
         }
-      } catch (err) {
-        loaderBox.style.display = 'none';
-        answerContent.style.display = 'block';
-        rawAnswerText = 'Server se connection nahi ho paya. Check karein ki server.js chal raha hai.';
-        answerContent.innerText = rawAnswerText;
-      } finally {
-        startBtn.disabled = false;
-        startBtn.innerText = 'Explain Step-by-Step →';
-      }
-    }
 
-    startBtn.addEventListener('click', askBackend);
+        if (!question && !imagePayload) {
+          questionInput.focus();
+          return;
+        }
 
-    // Text-to-Speech (Listen Button)
-    const listenBtn = document.getElementById('listen-btn');
-    listenBtn.addEventListener('click', () => {
-      if (!rawAnswerText) return;
-      if (window.speechSynthesis.speaking) {
         window.speechSynthesis.cancel();
-        listenBtn.classList.remove('speaking');
-        listenBtn.innerText = '🔊 Listen';
-        return;
+        listenBtn.classList.remove("speaking");
+        listenBtn.innerText = "🔊 Listen";
+
+        startBtn.disabled = true;
+        startBtn.innerText = "Thinking...";
+        emptyState.style.display = "none";
+        answerContent.style.display = "none";
+        loaderBox.style.display = "block";
+
+        try {
+          const res = await fetch(BACKEND_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              question,
+              mode: currentMode,
+              language: langSelect.value,
+              boardImageBase64: imagePayload,
+            }),
+          });
+
+          const data = await res.json();
+          loaderBox.style.display = "none";
+          answerContent.style.display = "block";
+
+          if (data.success) {
+            rawAnswerText = data.answer;
+            answerContent.innerHTML = formatWhiteboardText(rawAnswerText);
+          } else {
+            rawAnswerText =
+              "Error: " + (data.error || "Could not generate explanation.");
+            answerContent.innerText = rawAnswerText;
+          }
+        } catch (err) {
+          loaderBox.style.display = "none";
+          answerContent.style.display = "block";
+          rawAnswerText =
+            "Server se connection nahi ho paya. Check karein ki server.js chal raha hai.";
+          answerContent.innerText = rawAnswerText;
+        } finally {
+          startBtn.disabled = false;
+          startBtn.innerText = "Explain Step-by-Step →";
+        }
       }
-      const utterance = new SpeechSynthesisUtterance(rawAnswerText);
-      utterance.lang = langSelect.value === 'Hindi' ? 'hi-IN' : 'en-US';
-      utterance.onend = () => {
-        listenBtn.classList.remove('speaking');
-        listenBtn.innerText = '🔊 Listen';
-      };
-      listenBtn.classList.add('speaking');
-      listenBtn.innerText = '⏹ Stop';
-      window.speechSynthesis.speak(utterance);
-    });
 
-    // Copy Answer Button
-    const copyBtn = document.getElementById('copy-btn');
-    copyBtn.addEventListener('click', async () => {
-      if (!rawAnswerText) return;
-      await navigator.clipboard.writeText(rawAnswerText);
-      copyBtn.innerText = '✅ Copied!';
-      setTimeout(() => { copyBtn.innerText = '📋 Copy'; }, 1800);
-    });
+      startBtn.addEventListener("click", askBackend);
 
-    // Clear Slate Button
-    document.getElementById('clear-btn').addEventListener('click', () => {
-      window.speechSynthesis.cancel();
-      listenBtn.classList.remove('speaking');
-      listenBtn.innerText = '🔊 Listen';
-      rawAnswerText = '';
-      answerContent.style.display = 'none';
-      loaderBox.style.display = 'none';
-      emptyState.style.display = 'block';
-    });
-  </script>
-</body>
+      // Text-to-Speech (Listen Button)
+      const listenBtn = document.getElementById("listen-btn");
+      listenBtn.addEventListener("click", () => {
+        if (!rawAnswerText) return;
+        if (window.speechSynthesis.speaking) {
+          window.speechSynthesis.cancel();
+          listenBtn.classList.remove("speaking");
+          listenBtn.innerText = "🔊 Listen";
+          return;
+        }
+        const utterance = new SpeechSynthesisUtterance(rawAnswerText);
+        utterance.lang = langSelect.value === "Hindi" ? "hi-IN" : "en-US";
+        utterance.onend = () => {
+          listenBtn.classList.remove("speaking");
+          listenBtn.innerText = "🔊 Listen";
+        };
+        listenBtn.classList.add("speaking");
+        listenBtn.innerText = "⏹ Stop";
+        window.speechSynthesis.speak(utterance);
+      });
+
+      // Copy Answer Button
+      const copyBtn = document.getElementById("copy-btn");
+      copyBtn.addEventListener("click", async () => {
+        if (!rawAnswerText) return;
+        await navigator.clipboard.writeText(rawAnswerText);
+        copyBtn.innerText = "✅ Copied!";
+        setTimeout(() => {
+          copyBtn.innerText = "📋 Copy";
+        }, 1800);
+      });
+
+      // Clear Slate Button
+      document.getElementById("clear-btn").addEventListener("click", () => {
+        window.speechSynthesis.cancel();
+        listenBtn.classList.remove("speaking");
+        listenBtn.innerText = "🔊 Listen";
+        rawAnswerText = "";
+        answerContent.style.display = "none";
+        loaderBox.style.display = "none";
+        emptyState.style.display = "block";
+      });
+
+
+    </script>
+  </body>
 </html>

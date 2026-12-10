@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EduSim AI – Interactive Learning Simulator for Physics, Electronics, and Mathematics. Built for PromptWars × 7BLOCKS Hackathon.">
+  <title>StudySlate AI – Interactive Learning Simulator</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="vendor/chart.umd.min.js" defer></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/charts.js" defer></script>
+  <script src="js/physics.js" defer></script>
+  <script src="js/electronics.js" defer></script>
+  <script src="js/mathlab.js" defer></script>
+  <script src="js/quiz.js" defer></script>
+  <script src="js/assistant.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar" aria-label="Main Navigation">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="9" fill="url(#brandGrad)"/>
+            <path d="M9 21C11.5 13 15.5 9 23 11" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="23" cy="11" r="2.6" fill="#38bdf8"/>
+            <path d="M9 23H23" stroke="rgba(255,255,255,0.55)" stroke-width="2" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="brandGrad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#2563eb"/>
+                <stop offset="1" stop-color="#06b6d4"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">StudySlate AI</span>
+          <span class="brand-tag">Interactive Learning Lab</span>
+        </div>
+        <button id="sidebar-close-btn" class="icon-btn mobile-only" type="button" aria-label="Close navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="dashboard" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>Dashboard</span>
+        </button>
+
+        <div class="nav-section-label">Interactive Labs</div>
+
+        <button class="nav-item" data-view="physics" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20c3-11 9-15 16-12"/><circle cx="20" cy="8" r="2"/><path d="M3 20h18"/></svg>
+          <span>Physics Lab</span>
+        </button>
+
+        <button class="nav-item" data-view="electronics" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+          <span>Electronics Lab</span>
+        </button>
+
+        <button class="nav-item" data-view="math" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 19c4-12 7-12 9 0s5 12 9 0"/><path d="M3 12h18"/></svg>
+          <span>Mathematics Lab</span>
+        </button>
+
+        <div class="nav-section-label">Practice &amp; Mastery</div>
+
+        <button class="nav-item" data-view="quiz" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>Smart Quiz</span>
+        </button>
+
+        <button class="nav-item" data-view="assistant" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span>AI Learning Tutor</span>
+        </button>
+
+        <button class="nav-item" data-view="progress" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 3 5-6"/></svg>
+          <span>Progress Tracker</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="mini-progress-card">
+          <div class="mini-progress-header">
+            <span>Course Mastery</span>
+            <strong id="sidebar-mastery-pct">0%</strong>
+          </div>
+          <div class="progress-bar-track">
+            <div id="sidebar-mastery-bar" class="progress-bar-fill" style="width: 0%"></div>
+          </div>
+          <p id="sidebar-mastery-sub" class="mini-progress-sub">0 of 6 modules completed</p>
+        </div>
+        <div class="hackathon-pill">PromptWars × 7BLOCKS</div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="sidebar-open-btn" class="icon-btn mobile-only" type="button" aria-label="Open navigation menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+          </button>
+          <div>
+            <h1 id="topbar-title" class="topbar-title">Dashboard</h1>
+            <p id="topbar-subtitle" class="topbar-subtitle">Explore concepts visually through real-time simulations</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-ghost btn-sm" data-goto="assistant" type="button">
+            <span>Ask Tutor</span>
+          </button>
+          <button class="btn btn-primary btn-sm" data-goto="quiz" type="button">
+            <span>Start Quiz</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <!-- VIEW 1: DASHBOARD -->
+        <section id="view-dashboard" class="view active" aria-labelledby="topbar-title">
+          <div class="hero-card">
+            <div class="hero-content">
+              <div class="hero-badge">PromptWars × 7BLOCKS Hackathon Edition</div>
+              <h2>Master STEM Concepts Through Live Visual Simulations</h2>
+              <p>
+                Stop memorizing formulas blindly. Adjust velocity, voltage, and equation coefficients in real time—see
+                how the physics, circuits, and curves respond immediately.
+              </p>
+              <div class="hero-cta">
+                <button class="btn btn-primary" data-goto="physics" type="button">Launch Physics Lab</button>
+                <button class="btn btn-secondary" data-goto="electronics" type="button">Explore Circuit Lab</button>
+                <button class="btn btn-ghost" data-goto="progress" type="button">View Progress</button>
+              </div>
+            </div>
+            <div class="hero-stats-grid">
+              <div class="stat-pill-card">
+                <span class="stat-label">Simulations Completed</span>
+                <strong id="dash-stat-modules" class="stat-value">0 / 6</strong>
+              </div>
+              <div class="stat-pill-card">
+                <span class="stat-label">Quizzes Completed</span>
+                <strong id="dash-stat-quizzes" class="stat-value">0</strong>
+              </div>
+              <div class="stat-pill-card">
+                <span class="stat-label">Average Quiz Score</span>
+                <strong id="dash-stat-avg" class="stat-value">—</strong>
+              </div>
+              <div class="stat-pill-card">
+                <span class="stat-label">Offline Ready</span>
+                <strong class="stat-value accent-cyan">100%</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-heading">
+            <h3>Learning Modules</h3>
+            <span class="section-hint">Select any module to begin experimenting</span>
+          </div>
+
+          <div class="modules-grid">
+            <article class="module-card" data-module-id="physics-projectile">
+              <div class="module-card-top">
+                <span class="module-icon blue">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20c3-11 9-15 16-12"/><circle cx="20" cy="8" r="2"/><path d="M3 20h18"/></svg>
+                </span>
+                <span id="badge-physics-projectile" class="status-badge">Ready</span>
+              </div>
+              <h4>Physics Lab: Projectile Motion</h4>
+              <p>Simulate launches with adjustable speed, angle, height, and gravity. Visualize real-time trajectories and velocity vectors.</p>
+              <div class="module-formula">R = (v₀² · sin 2θ) / g</div>
+              <button class="btn btn-secondary btn-block" data-goto="physics" type="button">Open Physics Lab →</button>
+            </article>
+
+            <article class="module-card" data-module-id="electronics-ohms-law">
+              <div class="module-card-top">
+                <span class="module-icon cyan">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+                </span>
+                <span id="badge-electronics-ohms-law" class="status-badge">Ready</span>
+              </div>
+              <h4>Electronics Lab: Ohm's Law</h4>
+              <p>Control voltage, resistance, and circuit switch state. Watch animated current flow, LED brightness, and V–I curves react live.</p>
+              <div class="module-formula">I = V / R   |   P = V · I</div>
+              <button class="btn btn-secondary btn-block" data-goto="electronics" type="button">Open Electronics Lab →</button>
+            </article>
+
+            <article class="module-card" data-module-id="math-quadratic">
+              <div class="module-card-top">
+                <span class="module-icon indigo">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 19c4-12 7-12 9 0s5 12 9 0"/><path d="M3 12h18"/></svg>
+                </span>
+                <span id="badge-math-quadratic" class="status-badge">Ready</span>
+              </div>
+              <h4>Mathematics Lab: Equations</h4>
+              <p>Plot linear lines and quadratic parabolas dynamically. Inspect roots, vertex, discriminant, and axis of symmetry instantly.</p>
+              <div class="module-formula">y = ax² + bx + c</div>
+              <button class="btn btn-secondary btn-block" data-goto="math" type="button">Open Math Lab →</button>
+            </article>
+
+            <article class="module-card" data-module-id="quiz-completed">
+              <div class="module-card-top">
+                <span class="module-icon emerald">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                </span>
+                <span id="badge-quiz-completed" class="status-badge">Ready</span>
+              </div>
+              <h4>Smart Quiz Engine</h4>
+              <p>Test your conceptual mastery with 30 curated STEM questions across Physics, Electronics, and Math with step-by-step solutions.</p>
+              <div class="module-formula">Instant Feedback &amp; Explanations</div>
+              <button class="btn btn-secondary btn-block" data-goto="quiz" type="button">Take Smart Quiz →</button>
+            </article>
+
+            <article class="module-card" data-module-id="assistant-explored">
+              <div class="module-card-top">
+                <span class="module-icon amber">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                </span>
+                <span id="badge-assistant-explored" class="status-badge">Ready</span>
+              </div>
+              <h4>AI Learning Assistant</h4>
+              <p>Offline step-by-step tutor that explains difficult ideas in simple English, solves numeric inputs, and links right into the labs.</p>
+              <div class="module-formula">100% Local Offline Tutor</div>
+              <button class="btn btn-secondary btn-block" data-goto="assistant" type="button">Ask AI Tutor →</button>
+            </article>
+
+            <article class="module-card">
+              <div class="module-card-top">
+                <span class="module-icon violet">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 3 5-6"/></svg>
+                </span>
+                <span class="status-badge live">Local Storage</span>
+              </div>
+              <h4>Progress Tracker</h4>
+              <p>Monitor completed experiments, review quiz score trends, inspect subject mastery charts, or export your learning record.</p>
+              <div class="module-formula">Persisted in Browser Storage</div>
+              <button class="btn btn-secondary btn-block" data-goto="progress" type="button">Open Tracker →</button>
+            </article>
+          </div>
+
+          <div class="panel recent-activity-panel">
+            <div class="panel-header">
+              <h3>Recent Learning Activity</h3>
+              <button class="btn btn-ghost btn-sm" data-goto="progress" type="button">Full Report</button>
+            </div>
+            <ul id="dash-activity-list" class="activity-list">
+              <li class="empty-state">No simulations or quizzes completed yet. Launch any lab above to get started!</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- VIEW 2: PHYSICS LAB -->
+        <section id="view-physics" class="view" aria-label="Physics Lab">
+          <div class="lab-layout">
+            <div class="panel controls-panel">
+              <div class="panel-header">
+                <h3>Projectile Parameters</h3>
+                <button id="phy-reset-btn" class="btn btn-ghost btn-sm" type="button">Reset</button>
+              </div>
+
+              <div id="phy-error" class="alert-error hidden" role="alert"></div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label for="phy-velocity-num">Initial Velocity (v₀)</label>
+                  <span class="unit-tag">m/s</span>
+                </div>
+                <div class="slider-input-row">
+                  <input id="phy-velocity-range" type="range" min="1" max="150" step="0.5" value="30">
+                  <input id="phy-velocity-num" type="number" min="0.5" max="200" step="0.5" value="30">
+                </div>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label for="phy-angle-num">Launch Angle (θ)</label>
+                  <span class="unit-tag">degrees</span>
+                </div>
+                <div class="slider-input-row">
+                  <input id="phy-angle-range" type="range" min="0" max="90" step="1" value="45">
+                  <input id="phy-angle-num" type="number" min="0" max="90" step="1" value="45">
+                </div>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label for="phy-height-num">Initial Height (h₀)</label>
+                  <span class="unit-tag">meters</span>
+                </div>
+                <div class="slider-input-row">
+                  <input id="phy-height-range" type="range" min="0" max="50" step="0.5" value="0">
+                  <input id="phy-height-num" type="number" min="0" max="100" step="0.5" value="0">
+                </div>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label for="phy-gravity-select">Gravity Environment (g)</label>
+                  <span class="unit-tag">m/s²</span>
+                </div>
+                <select id="phy-gravity-select" class="select-input">
+                  <option value="9.81" selected>Earth (9.81 m/s²)</option>
+                  <option value="1.62">Moon (1.62 m/s²)</option>
+                  <option value="3.72">Mars (3.72 m/s²)</option>
+                  <option value="24.79">Jupiter (24.79 m/s²)</option>
+                </select>
+              </div>
+
+              <div class="preset-group">
+                <span class="preset-label">Quick Presets:</span>
+                <div class="preset-chips">
+                  <button class="chip-btn" data-phy-preset="optimal" type="button">Optimal 45°</button>
+                  <button class="chip-btn" data-phy-preset="high" type="button">High Arc 75°</button>
+                  <button class="chip-btn" data-phy-preset="cliff" type="button">Cliff Drop</button>
+                  <button class="chip-btn" data-phy-preset="moon" type="button">Moon Shot</button>
+                </div>
+              </div>
+
+              <div class="button-row">
+                <button id="phy-play-btn" class="btn btn-primary" type="button">Pause Motion</button>
+                <button id="phy-replay-btn" class="btn btn-secondary" type="button">Replay</button>
+              </div>
+              <button id="phy-complete-btn" class="btn btn-emerald btn-block" type="button">Mark Experiment Complete</button>
+            </div>
+
+            <div class="lab-visuals">
+              <div class="metrics-grid metrics-4">
+                <div class="metric-card">
+                  <span class="metric-label">Max Height (Hₘₐₓ)</span>
+                  <strong id="phy-out-height" class="metric-value">22.94 m</strong>
+                </div>
+                <div class="metric-card">
+                  <span class="metric-label">Horizontal Range (R)</span>
+                  <strong id="phy-out-range" class="metric-value">91.74 m</strong>
+                </div>
+                <div class="metric-card">
+                  <span class="metric-label">Flight Time (T)</span>
+                  <strong id="phy-out-time" class="metric-value">4.32 s</strong>
+                </div>
+                <div class="metric-card">
+                  <span class="metric-label">Initial vₓ / vᵧ</span>
+                  <strong id="phy-out-components" class="metric-value">21.2 / 21.2 m/s</strong>
+                </div>
+              </div>
+
+              <div class="panel visual-panel">
+                <div class="panel-header">
+                  <h3>Live Motion Canvas</h3>
+                  <span id="phy-live-hud" class="hud-pill">t = 0.00 s | x = 0.0 m | y = 0.0 m</span>
+                </div>
+                <div class="canvas-wrapper">
+                  <canvas id="physics-canvas" width="760" height="320" aria-label="Projectile trajectory animation"></canvas>
+                </div>
+              </div>
+
+              <div class="panel visual-panel">
+                <div class="panel-header">
+                  <h3>Trajectory Chart (Chart.js)</h3>
+                  <div class="segmented-control">
+                    <button id="phy-chart-xy" class="seg-btn active" type="button">Height vs Distance</button>
+                    <button id="phy-chart-yt" class="seg-btn" type="button">Height vs Time</button>
+                  </div>
+                </div>
+                <div class="chart-box">
+                  <canvas id="physics-chart"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: ELECTRONICS LAB -->
+        <section id="view-electronics" class="view" aria-label="Electronics Lab">
+          <div class="lab-layout">
+            <div class="panel controls-panel">
+              <div class="panel-header">
+                <h3>Circuit Controls</h3>
+                <button id="ele-reset-btn" class="btn btn-ghost btn-sm" type="button">Reset</button>
+              </div>
+
+              <div id="ele-error" class="alert-error hidden" role="alert"></div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label for="ele-voltage-num">DC Voltage (V)</label>
+                  <span class="unit-tag">Volts (V)</span>
+                </div>
+                <div class="slider-input-row">
+                  <input id="ele-voltage-range" type="range" min="0" max="240" step="0.5" value="12">
+                  <input id="ele-voltage-num" type="number" min="0" max="240" step="0.5" value="12">
+                </div>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label for="ele-resistance-num">Resistance (R)</label>
+                  <span class="unit-tag">Ohms (Ω)</span>
+                </div>
+                <div class="slider-input-row">
+                  <input id="ele-resistance-range" type="range" min="1" max="2000" step="1" value="100">
+                  <input id="ele-resistance-num" type="number" min="1" max="10000" step="1" value="100">
+                </div>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <span>Circuit Switch</span>
+                  <span id="ele-switch-state-text" class="unit-tag">CLOSED</span>
+                </div>
+                <button id="ele-switch-btn" class="btn btn-primary btn-block" type="button">Open Switch (Break Circuit)</button>
+              </div>
+
+              <div class="preset-group">
+                <span class="preset-label">Circuit Presets:</span>
+                <div class="preset-chips">
+                  <button class="chip-btn" data-ele-preset="usb" type="button">USB 5V / 220Ω</button>
+                  <button class="chip-btn" data-ele-preset="lab" type="button">12V / 100Ω</button>
+                  <button class="chip-btn" data-ele-preset="battery" type="button">9V / 1kΩ</button>
+                  <button class="chip-btn" data-ele-preset="overload" type="button">Overload 24V / 5Ω</button>
+                </div>
+              </div>
+
+              <div id="ele-status-banner" class="circuit-status safe">Safe Operating Range</div>
+              <button id="ele-complete-btn" class="btn btn-emerald btn-block" type="button">Mark Experiment Complete</button>
+            </div>
+
+            <div class="lab-visuals">
+              <div class="metrics-grid metrics-4">
+                <div class="metric-card">
+                  <span class="metric-label">Current (I = V / R)</span>
+                  <strong id="ele-out-current" class="metric-value">0.120 A</strong>
+                </div>
+                <div class="metric-card">
+                  <span class="metric-label">Current (mA)</span>
+                  <strong id="ele-out-ma" class="metric-value">120.0 mA</strong>
+                </div>
+                <div class="metric-card">
+                  <span class="metric-label">Power (P = V · I)</span>
+                  <strong id="ele-out-power" class="metric-value">1.44 W</strong>
+                </div>
+                <div class="metric-card">
+                  <span class="metric-label">Charge / Min (Q)</span>
+                  <strong id="ele-out-charge" class="metric-value">7.20 C</strong>
+                </div>
+              </div>
+
+              <div class="panel visual-panel">
+                <div class="panel-header">
+                  <h3>Interactive Circuit Diagram</h3>
+                  <span id="ele-formula-live" class="hud-pill">I = 12.0 V / 100 Ω = 0.120 A</span>
+                </div>
+                <div class="circuit-stage">
+                  <svg id="circuit-svg" viewBox="0 0 680 280" role="img" aria-label="Interactive Ohm's Law DC circuit diagram">
+                    <defs>
+                      <filter id="ledGlow" x="-50%" y="-50%" width="200%" height="200%">
+                        <feGaussianBlur stdDeviation="6" result="blur"/>
+                        <feMerge>
+                          <feMergeNode in="blur"/>
+                          <feMergeNode in="SourceGraphic"/>
+                        </feMerge>
+                      </filter>
+                    </defs>
+
+                    <!-- Main copper wire loop -->
+                    <rect x="90" y="55" width="500" height="170" rx="14" fill="none" stroke="#334155" stroke-width="6"/>
+                    <!-- Animated current flow overlay -->
+                    <rect id="circuit-flow-path" x="90" y="55" width="500" height="170" rx="14" fill="none" stroke="#38bdf8" stroke-width="3" stroke-dasharray="10 14"/>
+
+                    <!-- Battery / DC Source on Left -->
+                    <g transform="translate(90, 140)">
+                      <rect x="-32" y="-38" width="64" height="76" rx="10" fill="#0f172a" stroke="#3b82f6" stroke-width="2"/>
+                      <line x1="-16" y1="-14" x2="16" y2="-14" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+                      <line x1="-9" y1="-2" x2="9" y2="-2" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+                      <line x1="-16" y1="10" x2="16" y2="10" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+                      <line x1="-9" y1="22" x2="9" y2="22" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+                      <text x="22" y="-20" fill="#38bdf8" font-size="13" font-weight="700">+</text>
+                      <text id="svg-voltage-label" x="-62" y="5" text-anchor="end" fill="#e2e8f0" font-size="13" font-weight="700">12 V</text>
+                    </g>
+
+                    <!-- Switch on Top Left -->
+                    <g transform="translate(230, 55)">
+                      <rect x="-42" y="-20" width="84" height="40" fill="#0f172a"/>
+                      <circle cx="-26" cy="0" r="5" fill="#38bdf8"/>
+                      <circle cx="26" cy="0" r="5" fill="#38bdf8"/>
+                      <line id="svg-switch-arm" x1="-26" y1="0" x2="26" y2="0" stroke="#10b981" stroke-width="4" stroke-linecap="round"/>
+                      <text id="svg-switch-label" x="0" y="-26" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="600">SWITCH CLOSED</text>
+                    </g>
+
+                    <!-- Ammeter on Top Right -->
+                    <g transform="translate(450, 55)">
+                      <circle cx="0" cy="0" r="26" fill="#0f172a" stroke="#06b6d4" stroke-width="2.5"/>
+                      <text x="0" y="-4" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="700">A</text>
+                      <text id="svg-ammeter-label" x="0" y="12" text-anchor="middle" fill="#f8fafc" font-size="10.5" font-weight="700">0.12A</text>
+                    </g>
+
+                    <!-- LED Load on Right -->
+                    <g transform="translate(590, 140)">
+                      <circle id="svg-led-halo" cx="0" cy="0" r="28" fill="#38bdf8" opacity="0.25" filter="url(#ledGlow)"/>
+                      <circle id="svg-led-core" cx="0" cy="0" r="16" fill="#0284c7" stroke="#bae6fd" stroke-width="2"/>
+                      <text x="0" y="42" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="600">Load Indicator</text>
+                    </g>
+
+                    <!-- Resistor on Bottom -->
+                    <g transform="translate(340, 225)">
+                      <rect id="svg-resistor-heat" x="-64" y="-22" width="128" height="44" rx="12" fill="rgba(244,63,94,0)" />
+                      <rect x="-56" y="-16" width="112" height="32" rx="8" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+                      <rect id="res-band-1" x="-36" y="-15" width="9" height="30" fill="#78350f"/>
+                      <rect id="res-band-2" x="-18" y="-15" width="9" height="30" fill="#1e293b"/>
+                      <rect id="res-band-3" x="0" y="-15" width="9" height="30" fill="#1e293b"/>
+                      <rect id="res-band-4" x="26" y="-15" width="9" height="30" fill="#eab308"/>
+                      <text id="svg-resistance-label" x="0" y="34" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">R = 100 Ω</text>
+                    </g>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="panel visual-panel">
+                <div class="panel-header">
+                  <h3>Ohm's Law Relationship Graph</h3>
+                  <div class="segmented-control">
+                    <button id="ele-chart-vi" class="seg-btn active" type="button">I vs V (Fixed R)</button>
+                    <button id="ele-chart-ir" class="seg-btn" type="button">I vs R (Fixed V)</button>
+                  </div>
+                </div>
+                <div class="chart-box">
+                  <canvas id="electronics-chart"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: MATHEMATICS LAB -->
+        <section id="view-math" class="view" aria-label="Mathematics Lab">
+          <div class="lab-layout">
+            <div class="panel controls-panel">
+              <div class="panel-header">
+                <h3>Equation Controls</h3>
+                <button id="math-reset-btn" class="btn btn-ghost btn-sm" type="button">Reset</button>
+              </div>
+
+              <div class="segmented-control full-width">
+                <button id="math-mode-linear" class="seg-btn" type="button">Linear (mx + b)</button>
+                <button id="math-mode-quadratic" class="seg-btn active" type="button">Quadratic (ax² + bx + c)</button>
+              </div>
+
+              <div id="math-error" class="alert-error hidden" role="alert"></div>
+
+              <!-- Linear Inputs -->
+              <div id="math-linear-controls" class="hidden">
+                <div class="control-group">
+                  <div class="control-label-row">
+                    <label for="math-m-num">Slope (m)</label>
+                    <span class="unit-tag">rate</span>
+                  </div>
+                  <div class="slider-input-row">
+                    <input id="math-m-range" type="range" min="-15" max="15" step="0.5" value="2">
+                    <input id="math-m-num" type="number" min="-50" max="50" step="0.5" value="2">
+                  </div>
+                </div>
+                <div class="control-group">
+                  <div class="control-label-row">
+                    <label for="math-lin-b-num">Y-Intercept (b)</label>
+                    <span class="unit-tag">offset</span>
+                  </div>
+                  <div class="slider-input-row">
+                    <input id="math-lin-b-range" type="range" min="-25" max="25" step="0.5" value="-4">
+                    <input id="math-lin-b-num" type="number" min="-100" max="100" step="0.5" value="-4">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Quadratic Inputs -->
+              <div id="math-quad-controls">
+                <div class="control-group">
+                  <div class="control-label-row">
+                    <label for="math-a-num">Coefficient (a)</label>
+                    <span class="unit-tag">x² term</span>
+                  </div>
+                  <div class="slider-input-row">
+                    <input id="math-a-range" type="range" min="-5" max="5" step="0.25" value="1">
+                    <input id="math-a-num" type="number" min="-20" max="20" step="0.25" value="1">
+                  </div>
+                </div>
+                <div class="control-group">
+                  <div class="control-label-row">
+                    <label for="math-b-num">Coefficient (b)</label>
+                    <span class="unit-tag">x term</span>
+                  </div>
+                  <div class="slider-input-row">
+                    <input id="math-b-range" type="range" min="-15" max="15" step="0.5" value="-4">
+                    <input id="math-b-num" type="number" min="-50" max="50" step="0.5" value="-4">
+                  </div>
+                </div>
+                <div class="control-group">
+                  <div class="control-label-row">
+                    <label for="math-c-num">Constant (c)</label>
+                    <span class="unit-tag">y-intercept</span>
+                  </div>
+                  <div class="slider-input-row">
+                    <input id="math-c-range" type="range" min="-25" max="25" step="0.5" value="3">
+                    <input id="math-c-num" type="number" min="-100" max="100" step="0.5" value="3">
+                  </div>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label for="math-xrange-num">X-Axis Window (±X)</label>
+                  <span class="unit-tag">domain</span>
+                </div>
+                <div class="slider-input-row">
+                  <input id="math-xrange-range" type="range" min="4" max="30" step="1" value="10">
+                  <input id="math-xrange-num" type="number" min="2" max="50" step="1" value="10">
+                </div>
+              </div>
+
+              <div class="preset-group">
+                <span class="preset-label">Equation Presets:</span>
+                <div class="preset-chips">
+                  <button class="chip-btn" data-math-preset="parabola" type="button">x² − 4x + 3</button>
+                  <button class="chip-btn" data-math-preset="inverted" type="button">−0.5x² + 4</button>
+                  <button class="chip-btn" data-math-preset="complex" type="button">x² + 2x + 5</button>
+                  <button class="chip-btn" data-math-preset="linear" type="button">2x − 4</button>
+                </div>
+              </div>
+
+              <button id="math-complete-btn" class="btn btn-emerald btn-block" type="button">Mark Exploration Complete</button>
+            </div>
+
+            <div class="lab-visuals">
+              <div class="equation-banner">
+                <span class="eq-label">Active Function:</span>
+                <strong id="math-equation-display" class="eq-text">y = 1x² - 4x + 3</strong>
+              </div>
+
+              <div class="metrics-grid metrics-4">
+                <div class="metric-card">
+                  <span id="math-lbl-1" class="metric-label">Vertex (h, k)</span>
+                  <strong id="math-val-1" class="metric-value">(2, -1)</strong>
+                </div>
+                <div class="metric-card">
+                  <span id="math-lbl-2" class="metric-label">Roots / X-Intercept</span>
+                  <strong id="math-val-2" class="metric-value">x₁ = 1, x₂ = 3</strong>
+                </div>
+                <div class="metric-card">
+                  <span id="math-lbl-3" class="metric-label">Y-Intercept</span>
+                  <strong id="math-val-3" class="metric-value">(0, 3)</strong>
+                </div>
+                <div class="metric-card">
+                  <span id="math-lbl-4" class="metric-label">Discriminant (Δ)</span>
+                  <strong id="math-val-4" class="metric-value">4 (2 Real)</strong>
+                </div>
+              </div>
+
+              <div class="panel visual-panel">
+                <div class="panel-header">
+                  <h3>Dynamic Function Graph</h3>
+                  <span id="math-behavior-pill" class="hud-pill">Opens Upward (Minimum at Vertex)</span>
+                </div>
+                <div class="chart-box chart-box-tall">
+                  <canvas id="math-chart"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 5: SMART QUIZ -->
+        <section id="view-quiz" class="view" aria-label="Smart Quiz">
+          <div id="quiz-setup-panel" class="panel quiz-card-center">
+            <div class="quiz-intro">
+              <div class="hero-badge">Adaptive Concept Assessment</div>
+              <h2>Smart STEM Quiz</h2>
+              <p>Choose a subject and test your understanding. Every question includes a clear explanation so you learn why each answer works.</p>
+            </div>
+
+            <div class="quiz-options-grid">
+              <div class="control-group">
+                <label class="control-label">Select Subject</label>
+                <div id="quiz-subject-pills" class="preset-chips">
+                  <button class="chip-btn active" data-quiz-subject="All" type="button">All Subjects (Mixed)</button>
+                  <button class="chip-btn" data-quiz-subject="Physics" type="button">Physics</button>
+                  <button class="chip-btn" data-quiz-subject="Electronics" type="button">Electronics</button>
+                  <button class="chip-btn" data-quiz-subject="Mathematics" type="button">Mathematics</button>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <label class="control-label">Number of Questions</label>
+                <div id="quiz-count-pills" class="preset-chips">
+                  <button class="chip-btn active" data-quiz-count="5" type="button">5 Questions</button>
+                  <button class="chip-btn" data-quiz-count="10" type="button">10 Questions</button>
+                </div>
+              </div>
+            </div>
+
+            <button id="quiz-start-btn" class="btn btn-primary btn-lg" type="button">Start Smart Quiz</button>
+          </div>
+
+          <div id="quiz-active-panel" class="panel quiz-card-center hidden">
+            <div class="quiz-top-meta">
+              <span id="quiz-subject-tag" class="hud-pill">Physics</span>
+              <span id="quiz-progress-text" class="quiz-counter">Question 1 of 5</span>
+            </div>
+            <div class="progress-bar-track quiz-track">
+              <div id="quiz-progress-bar" class="progress-bar-fill" style="width: 20%"></div>
+            </div>
+
+            <h3 id="quiz-question-text" class="quiz-question">Question text goes here</h3>
+            <div id="quiz-options-list" class="quiz-options-list"></div>
+
+            <div id="quiz-feedback-box" class="quiz-feedback hidden">
+              <strong id="quiz-feedback-title">Correct!</strong>
+              <p id="quiz-feedback-explanation"></p>
+            </div>
+
+            <div class="quiz-nav-row">
+              <button id="quiz-quit-btn" class="btn btn-ghost" type="button">Quit Quiz</button>
+              <button id="quiz-next-btn" class="btn btn-primary hidden" type="button">Next Question →</button>
+            </div>
+          </div>
+
+          <div id="quiz-results-panel" class="panel quiz-card-center hidden">
+            <div class="quiz-results-header">
+              <div id="quiz-score-circle" class="score-circle">100%</div>
+              <h2 id="quiz-result-headline">Quiz Complete!</h2>
+              <p id="quiz-result-sub">You answered 5 out of 5 questions correctly.</p>
+            </div>
+            <div class="quiz-nav-row center">
+              <button id="quiz-retry-btn" class="btn btn-primary" type="button">Retake Subject Quiz</button>
+              <button id="quiz-new-btn" class="btn btn-secondary" type="button">Choose Another Subject</button>
+            </div>
+            <div class="section-heading">
+              <h3>Answer Review &amp; Explanations</h3>
+            </div>
+            <div id="quiz-review-list" class="quiz-review-list"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 6: AI LEARNING ASSISTANT -->
+        <section id="view-assistant" class="view" aria-label="AI Learning Assistant">
+          <div class="panel assistant-shell">
+            <div class="panel-header assistant-header">
+              <div>
+                <h3>EduSim Smart Learning Assistant</h3>
+                <p class="assistant-honesty-note">
+                  Runs 100% locally via our built-in curriculum engine &amp; step-by-step solver (no external paid AI API required or simulated).
+                </p>
+              </div>
+              <span class="status-badge live">Offline Engine</span>
+            </div>
+
+            <div class="quick-topics-bar">
+              <span class="preset-label">Popular Topics &amp; Solvers:</span>
+              <div id="assistant-topic-chips" class="preset-chips"></div>
+            </div>
+
+            <div id="assistant-error" class="alert-error hidden" role="alert"></div>
+
+            <div id="assistant-feed" class="assistant-feed" aria-live="polite"></div>
+
+            <form id="assistant-form" class="assistant-input-bar">
+              <input
+                id="assistant-input"
+                type="text"
+                placeholder="Ask about a concept (e.g. 'Ohm's law', 'quadratic vertex') or enter values (e.g. 'v=25 angle=40', 'V=12 R=220')..."
+                autocomplete="off"
+              >
+              <button class="btn btn-primary" type="submit">Explain</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- VIEW 7: PROGRESS TRACKER -->
+        <section id="view-progress" class="view" aria-label="Progress Tracker">
+          <div class="metrics-grid metrics-4">
+            <div class="metric-card">
+              <span class="metric-label">Overall Completion</span>
+              <strong id="prog-completion-pct" class="metric-value">0%</strong>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">Modules Completed</span>
+              <strong id="prog-modules-count" class="metric-value">0 / 6</strong>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">Quizzes Taken</span>
+              <strong id="prog-quizzes-count" class="metric-value">0</strong>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">Best Quiz Score</span>
+              <strong id="prog-best-score" class="metric-value">—</strong>
+            </div>
+          </div>
+
+          <div class="progress-grid">
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Module Checklist</h3>
+                <div class="button-row-inline">
+                  <button id="prog-export-btn" class="btn btn-secondary btn-sm" type="button">Export JSON</button>
+                  <button id="prog-reset-btn" class="btn btn-danger btn-sm" type="button">Reset Progress</button>
+                </div>
+              </div>
+
+              <div id="prog-reset-confirm" class="confirm-bar hidden">
+                <span>Clear all saved quiz scores and completed simulations?</span>
+                <div class="button-row-inline">
+                  <button id="prog-reset-yes" class="btn btn-danger btn-sm" type="button">Yes, Reset</button>
+                  <button id="prog-reset-no" class="btn btn-ghost btn-sm" type="button">Cancel</button>
+                </div>
+              </div>
+
+              <ul id="prog-module-list" class="module-checklist"></ul>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Quiz Score History</h3>
+              </div>
+              <div class="chart-box">
+                <canvas id="progress-chart"></canvas>
+              </div>
+              <div id="prog-quiz-table-wrap" class="quiz-history-wrap"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+</body>
+</html>
