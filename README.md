@@ -110,6 +110,27 @@ EduSim AI is accessible through the **Launch EduSim AI** button on the StudySlat
 - `.env` is excluded from Git using `.gitignore`.
 - Never publish your API key in a public repository.
 
+
+## 🎯 Chosen Persona: Student
+
+### Problem Understanding
+Students often struggle to understand difficult academic concepts through traditional memorization-based learning.
+
+### Approach and Logic
+StudySlate AI focuses on helping students understand concepts through AI-powered explanations, multiple learning modes, and interactive STEM simulations.
+
+### How the Solution Works
+1. Students ask academic questions using the AI Tutor.
+2. The AI provides step-by-step explanations.
+3. Students explore Physics, Electronics and Mathematics through EduSim AI.
+4. Students practice using the Smart Quiz Engine.
+5. The Progress Tracker helps monitor learning progress.
+
+### Assumptions
+- Students have access to an internet-connected device.
+- AI-generated explanations may require verification.
+- Interactive simulations are intended for educational practice.
+
 ## 🎯 Project Goal
 
 The goal of StudySlate AI is to make education more interactive, accessible, and understandable by combining AI-powered tutoring with practical STEM simulations.
